@@ -1,131 +1,355 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Подробная информация о товаре или услуге.">
-  <title>Подробнее о товаре — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body id="top">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="УютХаус — товары и идеи для уютного дома" name="description"/>
+  <title>
+   Товар — УютХаус
+  </title>
+  <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer="" src="js/main.js">
+  </script>
+ </head>
+ <body id="top">
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="reviews.html">Отзывы</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="feedback.html">Обратная связь</a></li>
-        </ul>
-      </nav>
-    </div>
+   <div class="site-header__inner">
+    <a class="site-header__logo" href="index.html">
+     <img alt="" height="39" src="images/logo.svg" width="39"/>
+     УютХаус
+    </a>
+    <nav aria-label="Основная навигация" class="site-nav">
+     <ul class="site-nav__list">
+      <li>
+       <a class="site-nav__link" href="index.html">
+        Главная
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link site-nav__link--active" href="catalog.html">
+        Каталог
+       </a>
+      </li>
+      <li>
+      </li>
+      <li>
+       <a class="site-nav__link" href="favorites.html">
+        Избранное
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link" href="feedback.html">
+        Обратная связь
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link" href="about.html">
+        О проекте
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
   </header>
   <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current" id="detail-crumb">Товар</span>
-    </nav>
-    <article class="product-detail" id="product-detail" hidden>
-      <div class="product-detail__media">
-        <img class="product-detail__image" id="detail-image" alt="" hidden>
-      </div>
-      <div class="product-detail__content">
-        <h1 class="product-detail__title" id="detail-title"></h1>
-        <p class="product-detail__description" id="detail-description"></p>
-        <p class="product-detail__price" id="detail-price"></p>
-        <div class="product-detail__actions">
-          <button class="button button--primary product-card__button" id="detail-order" type="button" data-open-order-dialog>Заказать</button>
-          <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
-        </div>
-      </div>
-    </article>
-    <p id="detail-not-found" hidden>Товар не найден. <a href="catalog.html">Вернуться в каталог</a>.</p>
-<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-      <h2 class="order-dialog__title" id="order-dialog-title">Оформление заказа</h2>
-
-      <form class="order-form" id="order-form" action="#" method="post" novalidate>
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-product">Товар</label>
-          <input class="order-form__input" type="text" id="order-product" name="product" readonly>
-        </div>
-
-        <div class="order-form__field" id="order-size-field" hidden>
-          <label class="order-form__label" for="order-size">Размер</label>
-          <select class="order-form__input" id="order-size" name="size">
-            <option value="">Выберите размер</option>
-            <option value="36-37">36–37</option>
-            <option value="38-39">38–39</option>
-            <option value="40-41">40–41</option>
-            <option value="42-43">42–43</option>
-          </select>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-quantity">Количество</label>
-          <input class="order-form__input" type="number" id="order-quantity" name="quantity" min="1" value="1" required>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-delivery">Способ получения</label>
-          <select class="order-form__input" id="order-delivery" name="delivery" required>
-            <option value="pickup">Самовывоз</option>
-            <option value="courier">Доставка</option>
-          </select>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-address" id="order-address-label">Пункт самовывоза</label>
-          <input class="order-form__input" type="text" id="order-address" name="address" placeholder="Укажите удобный пункт выдачи" required>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-name">Имя</label>
-          <input class="order-form__input" type="text" id="order-name" name="name" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-phone">Телефон</label>
-          <input class="order-form__input" type="tel" id="order-phone" name="phone" placeholder="+7 (900) 000-00-00" pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" required>
-          <small>Формат: +7 (900) 000-00-00</small>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-email">E-mail</label>
-          <input class="order-form__input" type="email" id="order-email" name="email" placeholder="example@mail.ru" autocomplete="email" required>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-comment">Комментарий</label>
-          <textarea class="order-form__input" id="order-comment" name="comment" rows="3" placeholder="Дополнительные пожелания"></textarea>
-        </div>
-
-        <div class="order-form__field">
-          <label class="order-form__label" for="order-agreement">
-            <input class="order-form__input order-form__input--checkbox" type="checkbox" id="order-agreement" name="agreement" required>
-            Согласен на обработку персональных данных
-          </label>
-        </div>
-
-        <div class="order-form__actions">
-          <button class="button button--secondary" id="close-order-dialog" type="button">Закрыть</button>
-          <button class="button button--primary" type="submit">Оформить заказ</button>
-        </div>
-      </form>
-    </dialog>
-
-    <p class="success-message" id="success-message" hidden>Заказ успешно оформлен!</p>
+   <nav aria-label="Хлебные крошки" class="breadcrumbs">
+    <a href="index.html">
+     Главная
+    </a>
+    /
+    <a href="catalog.html">
+     Каталог
+    </a>
+    /
+    <span id="detail-crumb">
+     Товар
+    </span>
+   </nav>
+   <article class="product-detail" hidden="" id="product-detail">
+    <div class="product-detail__media">
+     <img alt="" class="product-detail__image" height="418" id="detail-image" width="418"/>
+    </div>
+    <div class="product-detail__content">
+     <span class="eyebrow">
+      Детали для дома
+     </span>
+     <h1 class="product-detail__title" id="detail-title">
+     </h1>
+     <p class="product-detail__description" id="detail-description">
+     </p>
+     <p class="product-detail__price" id="detail-price">
+     </p>
+     <div class="product-detail__actions">
+      <button class="button button--primary product-card__button" id="detail-order" type="button">
+       Заказать
+      </button>
+      <a class="button button--secondary" href="catalog.html">
+       Вернуться в каталог
+      </a>
+      <button aria-pressed="false" class="button button--secondary favorite-toggle-detail" id="detail-favorite" type="button">
+       ♡ В избранное
+      </button>
+     </div>
+     <h2>
+      Характеристики
+     </h2>
+     <div class="table-wrapper">
+      <table class="product-table">
+       <caption>
+        Основные характеристики товара
+       </caption>
+       <tbody>
+        <tr>
+         <th scope="row">
+          Категория
+         </th>
+         <td id="detail-category">
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Назначение
+         </th>
+         <td>
+          Для дома
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Цена
+         </th>
+         <td id="detail-table-price">
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </article>
+   <p class="section" hidden="" id="detail-not-found">
+    Товар не найден.
+    <a href="catalog.html">
+     Перейти в каталог
+    </a>
+    .
+   </p>
+   <section class="section product-reviews" hidden="" id="product-reviews">
+    <span class="eyebrow">
+     Ваш опыт важен
+    </span>
+    <h2 class="section__title">
+     Отзывы о товаре
+    </h2>
+    <div class="reviews__list" id="review-list">
+    </div>
+    <form class="review-form" id="review-form">
+     <h3>
+      Оставить отзыв
+     </h3>
+     <label for="review-name">
+      Ваше имя
+     </label>
+     <input id="review-name" maxlength="60" name="name" required=""/>
+     <label for="review-rating">
+      Оценка
+     </label>
+     <select id="review-rating" name="rating" required="">
+      <option value="5">
+       5 — отлично
+      </option>
+      <option value="4">
+       4 — хорошо
+      </option>
+      <option value="3">
+       3 — нормально
+      </option>
+      <option value="2">
+       2 — не понравилось
+      </option>
+      <option value="1">
+       1 — плохо
+      </option>
+     </select>
+     <label for="review-message">
+      Комментарий
+     </label>
+     <textarea id="review-message" maxlength="1000" name="message" required="" rows="4"></textarea>
+     <button class="button button--primary" type="submit">
+      Опубликовать отзыв
+     </button>
+     <p class="form-note">
+      Отзывы сохраняются в этом браузере (localStorage).
+     </p>
+    </form>
+   </section>
   </main>
+  <dialog aria-labelledby="order-dialog-title" class="order-dialog" id="order-dialog">
+   <h2 class="order-dialog__title" id="order-dialog-title">
+    Оформление заказа
+   </h2>
+   <form action="#" class="order-form" id="order-form" method="post" novalidate="">
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-product">
+      Товар
+     </label>
+     <input class="order-form__input" id="order-product" name="product" readonly="" type="text"/>
+    </div>
+    <div class="order-form__field" hidden="" id="order-size-field">
+     <label class="order-form__label" for="order-size">
+      Размер
+     </label>
+     <select class="order-form__input" id="order-size" name="size">
+      <option value="">
+       Выберите размер
+      </option>
+      <option value="36-37">
+       36–37
+      </option>
+      <option value="38-39">
+       38–39
+      </option>
+      <option value="40-41">
+       40–41
+      </option>
+      <option value="42-43">
+       42–43
+      </option>
+     </select>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-quantity">
+      Количество
+     </label>
+     <input class="order-form__input" id="order-quantity" min="1" name="quantity" required="" type="number" value="1"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-delivery">
+      Способ получения
+     </label>
+     <select class="order-form__input" id="order-delivery" name="delivery" required="">
+      <option value="pickup">
+       Самовывоз
+      </option>
+      <option value="courier">
+       Доставка
+      </option>
+     </select>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-address" id="order-address-label">
+      Пункт самовывоза
+     </label>
+     <input class="order-form__input" id="order-address" name="address" placeholder="Укажите удобный пункт выдачи" required="" type="text"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-name">
+      Имя
+     </label>
+     <input autocomplete="given-name" class="order-form__input" id="order-name" minlength="2" name="name" placeholder="Введите ваше имя" required="" type="text"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-phone">
+      Телефон
+     </label>
+     <input class="order-form__input" id="order-phone" name="phone" pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" placeholder="+7 (900) 000-00-00" required="" type="tel"/>
+     <small>
+      Формат: +7 (900) 000-00-00
+     </small>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-email">
+      E-mail
+     </label>
+     <input autocomplete="email" class="order-form__input" id="order-email" name="email" placeholder="example@mail.ru" required="" type="email"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-comment">
+      Комментарий
+     </label>
+     <textarea class="order-form__input" id="order-comment" name="comment" placeholder="Дополнительные пожелания" rows="3"></textarea>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-agreement">
+      <input class="order-form__input order-form__input--checkbox" id="order-agreement" name="agreement" required="" type="checkbox"/>
+      Согласен на обработку персональных данных
+     </label>
+    </div>
+    <div class="order-form__actions">
+     <button class="button button--secondary" id="close-order-dialog" type="button">
+      Закрыть
+     </button>
+     <button class="button button--primary" type="submit">
+      Оформить заказ
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <p class="success-message" hidden="" id="success-message" role="status">
+   Заявка заполнена. Это учебная демонстрация: данные не отправлены на сервер.
+  </p>
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+   <div class="footer-grid">
+    <div>
+     <a class="footer-brand" href="index.html">
+      <img alt="" height="46" src="images/logo.svg" width="46"/>
+      УютХаус
+     </a>
+     <p>
+      Тепло в каждой детали.
+     </p>
+    </div>
+    <nav aria-label="Навигация в подвале">
+     <h2>
+      Навигация
+     </h2>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html#contacts">
+      Контакты
+     </a>
+     <a href="favorites.html">
+      Избранное
+     </a>
+     <a href="feedback.html">
+      Обратная связь
+     </a>
+     <a href="about.html">
+      О проекте
+     </a>
+    </nav>
+    <div>
+     <h2>
+      Контакты
+     </h2>
+     <a href="https://t.me/y_e_pppp" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-telegram.svg"/>
+      Telegram
+     </a>
+     <a href="https://vk.ru/lopouska_e" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-vk.svg"/>
+      ВКонтакте
+     </a>
+     <a href="mailto:lipopo0904@mail.ru">
+      <img alt="" class="footer-social-icon" src="images/icon-mail.svg"/>
+      Почта
+     </a>
+    </div>
+   </div>
+   <p class="footer-copy">
+    © 2026 УютХаус. Все права защищены. Учебный проект.
+   </p>
   </footer>
-  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
-  <script id="product-data" type="application/json">[{"id": "item-1", "name": "Тапочки", "description": "Мягкие и удобные домашние тапочки голубого цвета подойдут для ежедневного использования. Они помогут создать ощущение уюта после долгого дня и станут приятным дополнением к домашнему гардеробу. Благодаря спокойному цвету тапочки легко сочетаются с домашней одеждой. Их можно выбрать для себя или подарить близкому человеку. Перед оформлением заказа выберите подходящий размер в форме заказа. Наличие нужного размера уточняйте у менеджера.", "price": "1000", "category": "clothes", "image": "https://avatars.mds.yandex.net/i?id=0eb841be1e5950ea8a3852a1ac265fa15f44554a-4987768-images-thumbs&n=13", "alt": "Тапочки голубого цвета"}, {"id": "item-2", "name": "Кружка", "description": "Кружка нежного цвета тиффани — практичная и красивая вещь для дома. Она подойдёт для утреннего чая, кофе или любимого горячего напитка во время отдыха. Приятный оттенок делает кружку заметной деталью сервировки и помогает добавить немного уюта в повседневные моменты. Такой подарок можно преподнести маме, подруге или другому близкому человеку. Кружка пригодится как дома, так и на рабочем столе. Перед покупкой можно уточнить дополнительные характеристики товара.", "price": "500", "category": "home", "image": "https://avatars.mds.yandex.net/i?id=ff619f3ecad05861130aa1f8eb98a434121f1a41-4353974-images-thumbs&n=13", "alt": "Кружка цвета тиффани"}, {"id": "item-3", "name": "Настольная лампа", "description": "Настольная лампа чёрного цвета станет практичным дополнением рабочего или учебного места. Она подойдёт для письменного стола, чтения, выполнения домашних заданий и других занятий, для которых требуется дополнительное освещение. Сдержанный дизайн позволяет сочетать лампу с разными вариантами оформления комнаты. Её можно разместить рядом с компьютером, книгами или учебными принадлежностями. Лампа также может стать полезным подарком для дома. Условия использования и характеристики освещения следует уточнять перед покупкой.", "price": "2500", "category": "home", "image": "https://avatars.mds.yandex.net/i?id=b9ecf8a312e0fb8483c9933c063f5819db5f5486-4032894-images-thumbs&n=13", "alt": "Настольная лампа черного цвета"}]</script>
-</body>
+  <a aria-label="Наверх" class="back-to-top" href="#top">
+   ^
+  </a>
+  <script id="product-data" type="application/json">
+   [{"id": "item-1", "name": "Мягкие домашние тапочки", "price": 1190, "category": "textile", "description": "Тёплые тапочки для спокойных домашних вечеров.", "image": "images/slippers.webp", "alt": "Мягкие домашние тапочки", "material": "Текстиль"}, {"id": "item-2", "name": "Керамическая кружка", "price": 790, "category": "kitchen", "description": "Для любимого чая, кофе и неспешных утренних ритуалов.", "image": "images/mug.webp", "alt": "Керамическая кружка", "material": "Керамика / дерево"}, {"id": "item-3", "name": "Настольная лампа", "price": 2890, "category": "decor", "description": "Мягкий свет для чтения, отдыха и вечернего уюта.", "image": "images/lamp.webp", "alt": "Настольная лампа", "material": "Материалы для интерьера"}, {"id": "item-4", "name": "Вязаный плед", "price": 3290, "category": "textile", "description": "Фактурный плед, в который хочется укутаться.", "image": "images/blanket.webp", "alt": "Вязаный плед", "material": "Текстиль"}, {"id": "item-5", "name": "Декоративная подушка", "price": 1490, "category": "textile", "description": "Натуральные оттенки и уютные акценты для дивана.", "image": "images/pillow.webp", "alt": "Декоративная подушка", "material": "Текстиль"}, {"id": "item-6", "name": "Ароматическая свеча", "price": 990, "category": "decor", "description": "Тёплый аромат и мягкое мерцание в доме.", "image": "images/candle.webp", "alt": "Ароматическая свеча", "material": "Материалы для интерьера"}, {"id": "item-7", "name": "Стеклянная ваза", "price": 1690, "category": "decor", "description": "Лаконичная ваза для цветов и сухоцветов.", "image": "images/vase.webp", "alt": "Стеклянная ваза", "material": "Материалы для интерьера"}, {"id": "item-8", "name": "Деревянный поднос", "price": 1290, "category": "kitchen", "description": "Для завтраков, сервировки и красивых мелочей.", "image": "images/tray.webp", "alt": "Деревянный поднос", "material": "Керамика / дерево"}, {"id": "item-9", "name": "Корзина для хранения", "price": 1990, "category": "decor", "description": "Помогает поддерживать порядок и домашнее тепло.", "image": "images/basket.webp", "alt": "Корзина для хранения", "material": "Материалы для интерьера"}]
+  </script>
+ </body>
 </html>
