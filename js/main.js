@@ -1,195 +1,151 @@
-const detailDataElement = document.getElementById('product-data');
-if (detailDataElement) {
-  const items = JSON.parse(detailDataElement.textContent);
-  const itemId = new URLSearchParams(window.location.search).get('id');
-  const item = items.find((product) => product.id === itemId);
-  if (item) {
-    document.getElementById('product-detail').hidden = false;
-    document.getElementById('detail-crumb').textContent = item.name;
-    document.getElementById('detail-title').textContent = item.name;
-    document.getElementById('detail-description').textContent = item.description;
-    document.getElementById('detail-price').textContent = `Цена: ${item.price} руб.`;
-    const image = document.getElementById('detail-image');
-    if (!item.image) {
-      document.querySelector('.product-detail__media').hidden = true;
-      document.getElementById('product-detail').classList.add('product-detail--service');
-    }
-    if (item.image) {
-      image.src = item.image;
-      image.alt = item.alt;
-      image.hidden = false;
-    }
-    const orderButton = document.getElementById('detail-order');
-    orderButton.dataset.product = item.name === 'Футболка с принтом. АМ-НЯМ' ? 'Футболка с принтом' : item.name;
-    orderButton.dataset.category = item.category;
-  } else {
-    document.getElementById('detail-not-found').hidden = false;
+document.addEventListener('DOMContentLoaded', () => {
+  const toast = document.createElement('div');
+  toast.className = 'site-toast'; toast.setAttribute('role', 'status');
+  document.body.append(toast);
+  let toastTimer;
+  function notify(message) {
+    toast.textContent = message; toast.classList.add('is-visible');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3500);
   }
-}
-
-// Получаем модальное окно по id.
-const orderDialog = document.getElementById('order-dialog');
-
-// Получаем все кнопки заказа в карточках товаров.
-const orderButtons = document.querySelectorAll('.product-card__button');
-
-// Получаем кнопку закрытия модального окна.
-const closeDialogButton = document.getElementById('close-order-dialog');
-
-// Получаем поле, в которое будет записан выбранный товар.
-const selectedProductInput = document.getElementById('order-product');
-
-// Получаем кнопку открытия формы обратной связи.
-const openDialogButton = document.querySelector('[data-open-order-dialog]:not(.product-card__button)');
-
-// Открываем модальное окно обратной связи.
-if (openDialogButton && orderDialog) {
-  openDialogButton.addEventListener('click', () => {
-    orderDialog.showModal();
+  const themeButton = document.querySelector('.theme-toggle');
+  function applyTheme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    themeButton?.setAttribute('aria-pressed', String(dark));
+    if (themeButton) themeButton.textContent = dark ? '☀' : '☾';
+  }
+  try { applyTheme(localStorage.getItem('uyuthouse-theme') === 'dark'); } catch { applyTheme(false); }
+  themeButton?.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.classList.add('theme-animate'); applyTheme(dark);
+    try { localStorage.setItem('uyuthouse-theme', dark ? 'dark' : 'light'); } catch {}
+    notify(dark ? 'Включена тёмная тема' : 'Включена светлая тема');
   });
-}
-
-// Перебираем все кнопки «Заказать».
-orderButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    // Получаем название товара из data-атрибута.
-    const productName = button.dataset.product;
-
-    // Записываем название товара в поле формы.
-    if (selectedProductInput) {
-      selectedProductInput.value = productName;
-    }
-
-    const sizeField = document.getElementById('order-size-field');
-    const sizeInput = document.getElementById('order-size');
-    if (sizeField && sizeInput) {
-      const needsSize = productName === 'Тапочки' || productName === 'Футболка с принтом';
-      sizeField.hidden = !needsSize;
-      sizeInput.required = needsSize;
-      sizeInput.value = '';
-    }
-
-    const isService = (button.closest('.product-card')?.dataset.category || button.dataset.category) === 'services';
-    const deliveryField = document.getElementById('order-delivery')?.closest('.order-form__field');
-    const addressField = document.getElementById('order-address')?.closest('.order-form__field');
-    const quantityField = document.getElementById('order-quantity')?.closest('.order-form__field');
-    [deliveryField, addressField, quantityField].forEach((field) => { if (field) field.hidden = isService; });
-    if (addressInput) addressInput.required = !isService;
-    const quantityInput = document.getElementById('order-quantity');
-    if (quantityInput) quantityInput.required = !isService;
-    if (deliverySelect) deliverySelect.required = !isService;
-
-    // Открываем модальное окно.
-    orderDialog.showModal();
+  const dataEl = document.getElementById('product-data');
+  let currentProduct = null;
+  if (dataEl) {
+    const items = JSON.parse(dataEl.textContent);
+    currentProduct = items.find(x => x.id === new URLSearchParams(location.search).get('id'));
+    if (currentProduct) {
+      const set = (id, value) => { const el = document.getElementById(id); if(el) el.textContent = value; };
+      document.getElementById('product-detail').hidden = false;
+      document.getElementById('product-reviews').hidden = false;
+      set('detail-crumb',currentProduct.name);
+      set('detail-title',currentProduct.name);
+      set('detail-description',currentProduct.description);
+      set('detail-price',currentProduct.price.toLocaleString('ru-RU')+' ₽');
+      set('detail-category',({textile:'Текстиль',kitchen:'Кухня',decor:'Декор'})[currentProduct.category]);
+      set('detail-table-price',currentProduct.price.toLocaleString('ru-RU')+' ₽');
+      const img = document.getElementById('detail-image'); img.src=currentProduct.image; img.srcset=currentProduct.image.replace(".webp", "-240.webp") + " 240w, " + currentProduct.image + " 418w"; img.sizes="(max-width: 899px) 85vw, 540px"; img.alt=currentProduct.alt;
+      document.getElementById('detail-order').dataset.product=currentProduct.name;
+    } else document.getElementById('detail-not-found').hidden = false;
+  }
+  const dialog=document.getElementById('order-dialog');
+  const form=document.getElementById('order-form');
+  const selected=document.getElementById('order-product');
+  document.querySelectorAll('.product-card__button').forEach(btn=>btn.addEventListener('click',()=>{
+    if (!dialog) return;
+    if(selected) selected.value=btn.dataset.product||currentProduct?.name||'';
+    const sizeField=document.getElementById('order-size-field');
+    const size=document.getElementById('order-size');
+    if(sizeField&&size){ const needs=(selected?.value||'').includes('тапочки'); sizeField.hidden=!needs; size.required=needs; size.value=''; }
+    dialog.showModal();
+  }));
+  document.getElementById('favorites-grid')?.addEventListener('click',e=>{const btn=e.target.closest('.product-card__button');if(!btn||!dialog)return;if(selected)selected.value=btn.dataset.product||'';dialog.showModal();});
+  document.getElementById('close-order-dialog')?.addEventListener('click',()=>dialog?.close());
+  const delivery=document.getElementById('order-delivery'), address=document.getElementById('order-address');
+  delivery?.addEventListener('change',()=>{
+    const pickup=delivery.value==='pickup';
+    const label=document.getElementById('order-address-label'); if(label) label.textContent=pickup?'Пункт самовывоза':'Адрес доставки';
+    if(address){address.placeholder=pickup?'Укажите удобный пункт выдачи':'Укажите адрес доставки';address.value='';}
   });
-});
-
-// Закрываем модальное окно по кнопке «Закрыть».
-if (closeDialogButton) {
-  closeDialogButton.addEventListener('click', () => {
-    orderDialog.close();
-  });
-}
-
-const deliverySelect = document.getElementById('order-delivery');
-const addressLabel = document.getElementById('order-address-label');
-const addressInput = document.getElementById('order-address');
-
-if (deliverySelect && addressLabel && addressInput) {
-  deliverySelect.addEventListener('change', () => {
-    const isPickup = deliverySelect.value === 'pickup';
-    addressLabel.textContent = isPickup ? 'Пункт самовывоза' : 'Адрес доставки';
-    addressInput.placeholder = isPickup ? 'Укажите удобный пункт выдачи' : 'Укажите адрес доставки';
-    addressInput.value = '';
-  });
-}
-
-// Получаем форму заявки.
-const orderForm = document.getElementById('order-form');
-
-// Получаем сообщение об успешной отправке.
-const successMessage = document.getElementById('success-message');
-
-// Обрабатываем отправку формы.
-if (orderForm) {
-  orderForm.addEventListener('submit', (event) => {
-    // Отменяем стандартную отправку формы,
-    // потому что backend пока не подключён.
+  form?.addEventListener('submit',event=>{
     event.preventDefault();
-
-    // Сбрасываем предыдущие признаки ошибок.
-    const formElements = Array.from(orderForm.elements);
-
-    formElements.forEach((element) => {
-      if (element.willValidate) {
-        element.removeAttribute('aria-invalid');
-      }
+    if(!form.checkValidity()){form.reportValidity();return;}
+    dialog?.close(); form.reset(); notify('Заявка оформлена');
+    const status=document.getElementById('success-message'); if(status){status.hidden=false;status.scrollIntoView({block:'center',behavior:'smooth'});}
+  });
+  const cards=[...document.querySelectorAll('.catalog-products .product-card')];
+  const categoryButtons=[...document.querySelectorAll('.catalog-filters__category')];
+  let category='all';
+  const filter=()=>{
+    const min=document.getElementById('price-from')?.value;
+    const max=document.getElementById('price-to')?.value;
+    let count=0;
+    cards.forEach(card=>{
+      const price=Number(card.dataset.price);
+      const show=(category==='all'||card.dataset.category===category)&&(!min||price>=Number(min))&&(!max||price<=Number(max));
+      card.hidden=!show;if(show)count++;
     });
-
-    // Проверяем встроенные HTML-ограничения формы.
-    if (!orderForm.checkValidity()) {
-      formElements.forEach((element) => {
-        if (element.willValidate && !element.checkValidity()) {
-          element.setAttribute('aria-invalid', 'true');
-        }
+    const empty=document.querySelector('.catalog-products__empty');if(empty)empty.hidden=count>0;
+  };
+  categoryButtons.forEach(btn=>btn.addEventListener('click',()=>{
+    category=btn.dataset.category;
+    categoryButtons.forEach(b=>{const active=b===btn;b.classList.toggle('catalog-filters__category--active',active);b.setAttribute('aria-pressed',String(active));});
+    filter();
+  }));
+  document.querySelector('.catalog-filters__form')?.addEventListener('submit',e=>{e.preventDefault();filter();});
+  if(currentProduct){
+    const key='uyuthouse-reviews-'+currentProduct.id;
+    const list=document.getElementById('review-list');
+    const read=()=>{try {const x=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(x)?x:[];}catch{return [];}};
+    const render=()=>{
+      list.replaceChildren();const reviews=read();
+      if(!reviews.length){const p=document.createElement('p');p.textContent='Пока нет отзывов. Будьте первым!';list.append(p);return;}
+      reviews.forEach(r=>{
+        const article=document.createElement('article');article.className='reviews__card';
+        const name=document.createElement('h3');name.textContent=r.name;
+        const rating=document.createElement('p');rating.className='reviews__rating';rating.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+        const body=document.createElement('p');body.textContent=r.message;
+        article.append(name,rating,body);list.append(article);
       });
-
-      // Показываем стандартные сообщения браузера.
-      orderForm.reportValidity();
-      return;
-    }
-
-    // Показываем сообщение об успешной отправке.
-    if (successMessage) {
-      successMessage.hidden = false;
-    }
-
-    // Очищаем форму.
-    orderForm.reset();
-
-    // Закрываем модальное окно.
-    orderDialog.close();
-  });
-}
-
-const catalogCards = document.querySelectorAll('.catalog-products .product-card');
-const categoryButtons = document.querySelectorAll('.catalog-filters__category');
-const catalogFilters = document.querySelector('.catalog-filters__form');
-const emptyCatalog = document.querySelector('.catalog-products__empty');
-let activeCategory = 'all';
-
-function filterCatalog() {
-  const minInput = document.getElementById('price-from');
-  const maxInput = document.getElementById('price-to');
-  const minPrice = minInput?.value === '' ? 0 : Number(minInput.value);
-  const maxPrice = maxInput?.value === '' ? Infinity : Number(maxInput.value);
-  let visible = 0;
-  catalogCards.forEach((card) => {
-    const price = Number(card.dataset.price);
-    const matches = (activeCategory === 'all' || card.dataset.category === activeCategory) && price >= minPrice && price <= maxPrice;
-    card.hidden = !matches;
-    if (matches) visible++;
-  });
-  if (emptyCatalog) emptyCatalog.hidden = visible !== 0;
-}
-
-categoryButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    activeCategory = button.dataset.category;
-    categoryButtons.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('catalog-filters__category--active', selected);
-      item.classList.toggle('button--primary', selected);
-      item.classList.toggle('button--secondary', !selected);
-      item.setAttribute('aria-pressed', String(selected));
+    };render();
+    document.getElementById('review-form')?.addEventListener('submit',e=>{
+      e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;
+      const reviews=read();reviews.unshift({name:f.elements.name.value.trim(),rating:Number(f.elements.rating.value),message:f.elements.message.value.trim()});
+      try{localStorage.setItem(key,JSON.stringify(reviews));f.reset();render();notify('Отзыв добавлен');}catch{alert('Не удалось сохранить отзыв в этом браузере.');}
     });
-    filterCatalog();
-  });
-});
-
-if (catalogFilters) {
-  catalogFilters.addEventListener('submit', (event) => {
+  }
+  // Один обработчик для всех кнопок избранного, включая страницу товара.
+  const favoritesKey = 'uyuthouse-favorites';
+  const getFavorites = () => { try { const data = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } };
+  const detailFavorite = document.getElementById('detail-favorite');
+  if (detailFavorite && currentProduct) detailFavorite.dataset.favoriteId = currentProduct.id;
+  const updateFavoriteButtons = () => {
+    const saved = getFavorites();
+    document.querySelectorAll('[data-favorite-id]').forEach(button => {
+      const active = saved.includes(button.dataset.favoriteId);
+      button.textContent = button === detailFavorite ? (active ? '♥ В избранном' : '♡ В избранное') : (active ? '♥' : '♡');
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', 'Избранное: ' + (button.closest('.product-card')?.querySelector('.product-card__title')?.textContent.trim() || currentProduct?.name || 'товар'));
+      button.classList.toggle('is-favorite', active);
+    });
+  };
+  const renderFavorites = () => {
+    const grid = document.getElementById('favorites-grid');
+    if (grid) {
+      const saved = getFavorites();
+      const template = document.getElementById('favorite-card-template');
+      grid.replaceChildren();
+      template?.content.querySelectorAll('.product-card').forEach(card => {
+        if (saved.includes(card.querySelector('[data-favorite-id]')?.dataset.favoriteId)) grid.append(card.cloneNode(true));
+      });
+      const empty = document.getElementById('favorites-empty');
+      if (empty) empty.hidden = grid.children.length > 0;
+    }
+    updateFavoriteButtons();
+  };
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-favorite-id]');
+    if (!button) return;
     event.preventDefault();
-    filterCatalog();
+    const id = button.dataset.favoriteId, saved = getFavorites(), active = saved.includes(id);
+    try { localStorage.setItem(favoritesKey, JSON.stringify(active ? saved.filter(x => x !== id) : [...saved, id])); }
+    catch { notify('Не удалось сохранить избранное'); return; }
+    renderFavorites();
+    if (!button.isConnected) (document.querySelector('#favorites-grid [data-favorite-id]') || document.querySelector('#favorites-empty a'))?.focus();
+    notify(active ? 'Товар удалён из избранного' : 'Товар добавлен в избранное');
   });
-}
+  window.addEventListener('storage', event => { if (event.key === favoritesKey || event.key === null) renderFavorites(); });
+  renderFavorites();
+  document.getElementById('feedback-form')?.addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity()){document.getElementById('feedback-result').hidden=false;e.currentTarget.reset();notify('Сообщение принято');}});
+});
