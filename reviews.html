@@ -1,142 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Отзывы покупателей учебного интернет-магазина.">
-  <title>Отзывы — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body id="top">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="УютХаус — товары и идеи для уютного дома" name="description"/>
+  <title>
+   Отзывы — УютХаус
+  </title>
+  <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer="" src="js/main.js">
+  </script>
+ </head>
+ <body id="top">
   <header class="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="reviews.html">Отзывы</a>
-        </li>
-
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="feedback.html">Обратная связь</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Отзывы</span>
+   <div class="site-header__inner">
+    <a class="site-header__logo" href="index.html">
+     <img alt="" height="39" src="images/logo.svg" width="39"/>
+     УютХаус
+    </a>
+    <nav aria-label="Основная навигация" class="site-nav">
+     <ul class="site-nav__list">
+      <li>
+       <a class="site-nav__link" href="index.html">
+        Главная
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link site-nav__link--active" href="catalog.html">
+        Каталог
+       </a>
+      </li>
+      <li>
+      </li>
+      <li>
+       <a class="site-nav__link" href="favorites.html">
+        Избранное
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link" href="feedback.html">
+        Обратная связь
+       </a>
+      </li>
+      <li>
+       <a class="site-nav__link" href="about.html">
+        О проекте
+       </a>
+      </li>
+     </ul>
     </nav>
-
-    <section class="section reviews" id="reviews">
-      <h1 class="section__title">Оставить отзыв</h1>
-
-      <p class="section__description">
-        Поделитесь своим мнением о наших товарах!
-        Нам важно знать, что вы думаете.
-      </p>
-
-      <form class="reviews__form" action="#review-success" method="get">
-        <div class="reviews__field">
-          <label class="reviews__label" for="review-name">
-            Ваше имя
-          </label>
-          <input
-            class="reviews__input"
-            type="text"
-            id="review-name"
-            name="name"
-            placeholder="Введите ваше имя"
-            minlength="2"
-            required
-          >
-        </div>
-
-        <div class="reviews__field">
-          <label class="reviews__label" for="review-product">
-            Товар
-          </label>
-          <select
-            class="reviews__input"
-            id="review-product"
-            name="product"
-            required
-          >
-            <option value="">Выберите товар</option>
-            <option value="slippers">Тапочки</option>
-            <option value="mug">Кружка</option>
-            <option value="toy">Настольная лампа</option>
-          </select>
-        </div>
-
-        <div class="reviews__field">
-          <label class="reviews__label" for="review-rating">
-            Оценка
-          </label>
-          <select
-            class="reviews__input"
-            id="review-rating"
-            name="rating"
-            required
-          >
-            <option value="">Выберите оценку</option>
-            <option value="5">★★★★★ - Отлично</option>
-            <option value="4">★★★★☆ - Хорошо</option>
-            <option value="3">★★★☆☆ - Нормально</option>
-            <option value="2">★★☆☆☆ - Плохо</option>
-            <option value="1">★☆☆☆☆ - Очень плохо</option>
-          </select>
-        </div>
-
-        <div class="reviews__field">
-          <label class="reviews__label" for="review-text">
-            Ваш отзыв
-          </label>
-          <textarea
-            class="reviews__input reviews__input--textarea"
-            id="review-text"
-            name="review"
-            rows="5"
-            placeholder="Напишите ваше мнение о товаре"
-          ></textarea>
-        </div>
-
-        <button class="button button--primary"
-        type="submit">
-          Отправить отзыв
-        </button>
-      </form>
-
-      <p class="reviews__success" id="review-success">
-        Спасибо за ваш отзыв! Ваш отзыв скоро будет опубликован.
-      </p>
-    </section>
+   </div>
+  </header>
+  <main>
+   <section class="section">
+    <h1>
+     Раздел перенесён
+    </h1>
+    <p>
+     Теперь нужная информация находится на другой странице.
+    </p>
+    <a class="button button--primary" href="catalog.html">
+     Перейти
+    </a>
+   </section>
   </main>
-
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+   <div class="footer-grid">
+    <div>
+     <a class="footer-brand" href="index.html">
+      <img alt="" height="46" src="images/logo.svg" width="46"/>
+      УютХаус
+     </a>
+     <p>
+      Тепло в каждой детали.
+     </p>
+    </div>
+    <nav aria-label="Навигация в подвале">
+     <h2>
+      Навигация
+     </h2>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html#contacts">
+      Контакты
+     </a>
+     <a href="favorites.html">
+      Избранное
+     </a>
+     <a href="feedback.html">
+      Обратная связь
+     </a>
+     <a href="about.html">
+      О проекте
+     </a>
+    </nav>
+    <div>
+     <h2>
+      Контакты
+     </h2>
+     <a href="https://t.me/y_e_pppp" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-telegram.svg"/>
+      Telegram
+     </a>
+     <a href="https://vk.ru/lopouska_e" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-vk.svg"/>
+      ВКонтакте
+     </a>
+     <a href="mailto:lipopo0904@mail.ru">
+      <img alt="" class="footer-social-icon" src="images/icon-mail.svg"/>
+      Почта
+     </a>
+    </div>
+   </div>
+   <p class="footer-copy">
+    © 2026 УютХаус. Все права защищены. Учебный проект.
+   </p>
   </footer>
-
-  <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
-</body>
+  <a aria-label="Наверх" class="back-to-top" href="#top">
+   ^
+  </a>
+ </body>
 </html>

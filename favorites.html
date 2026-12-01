@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="УютХаус — товары и идеи для уютного дома" name="description"/>
+        <title>
+            Избранное — УютХаус
+        </title>
+        <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
+        <link href="css/style.css" rel="stylesheet"/>
+        <link href="css/responsive.css" rel="stylesheet"/>
+        <script defer="" src="js/main.js"></script>
+    </head>
+ <body id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+            <a class="site-header__logo" href="index.html">
+            <img alt="" height="39" src="images/logo.svg" width="39"/>
+            УютХаус
+            </a>
+            <nav aria-label="Основная навигация" class="site-nav">
+                <ul class="site-nav__list">
+                    <li>
+                        <a class="site-nav__link" href="index.html">
+                            Главная
+                        </a>
+                    </li>
+                    <li>
+                        <a class="site-nav__link" href="catalog.html">
+                            Каталог
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a class="site-nav__link site-nav__link--active" href="favorites.html">
+                            Избранное
+                        </a>
+                    </li>
+                    <li>
+                        <a class="site-nav__link" href="feedback.html">
+                            Обратная связь
+                        </a>
+                    </li>
+                    <li>
+                        <a class="site-nav__link" href="about.html">
+                            О проекте
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Хлебные крошки" class="breadcrumbs">
+        <a href="index.html">
+        Главная
+        </a>
+        /
+        <span>
+        Избранное
+        </span>
+    </nav>
+    <section class="section favorites-page">
+        <span class="eyebrow">
+        Ваши находки
+        </span>
+        <h1 class="section__title">
+        Избранное
+        </h1>
+        <p class="favorites-lead">
+        Сохраняйте понравившиеся вещи, чтобы вернуться к ним в любой момент. Избранное хранится в этом браузере.
+        </p>
+        <div class="products-grid favorites-grid" id="favorites-grid">
+        </div>
+        <div class="favorites-empty" hidden="" id="favorites-empty">
+        <img alt="Векторная иллюстрация сердца и домика" height="220" src="images/cozy-heart.svg" width="260"/>
+        <h2>
+        Здесь пока тихо и уютно
+        </h2>
+        <p>
+        Вы ещё не добавили товары. Загляните в каталог и отметьте понравившиеся сердечком.
+        </p>
+        <a class="button button--primary" href="catalog.html">
+        Открыть каталог
+        </a>
+        </div>
+    </section>
+        <template id="favorite-card-template">
+            <article class="product-card" data-category="textile" data-price="1190">
+                <a class="product-card__media" href="product.html?id=item-1">
+                    <img alt="Мягкие домашние тапочки" class="product-card__image" height="418" loading="lazy" src="images/slippers.webp" srcset="images/slippers-240.webp 240w, images/slippers.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+                </a>
+                <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-1" type="button">
+                ♡
+                </button>
+                <h3 class="product-card__title">
+                    Мягкие домашние тапочки
+                </h3>
+                <p class="product-card__description">
+                    Тёплые тапочки для спокойных домашних вечеров.
+                </p>
+                <p class="product-card__price">
+                    1,190 ₽
+                </p>
+                <div class="product-card__actions">
+                    <a class="button button--secondary" href="product.html?id=item-1">
+                    Подробнее
+                    </a>
+                    <button class="button button--primary product-card__button" data-product="Мягкие домашние тапочки" type="button">
+                    Заказать
+                    </button>
+                </div>
+            </article>
+            <article class="product-card" data-category="kitchen" data-price="790">
+            <a class="product-card__media" href="product.html?id=item-2">
+            <img alt="Керамическая кружка" class="product-card__image" height="418" loading="lazy" src="images/mug.webp" srcset="images/mug-240.webp 240w, images/mug.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-2" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Керамическая кружка
+            </h3>
+            <p class="product-card__description">
+            Для любимого чая, кофе и неспешных утренних ритуалов.
+            </p>
+            <p class="product-card__price">
+            790 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-2">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Керамическая кружка" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="decor" data-price="2890">
+            <a class="product-card__media" href="product.html?id=item-3">
+            <img alt="Настольная лампа" class="product-card__image" height="418" loading="lazy" src="images/lamp.webp" srcset="images/lamp-240.webp 240w, images/lamp.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-3" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Настольная лампа
+            </h3>
+            <p class="product-card__description">
+            Мягкий свет для чтения, отдыха и вечернего уюта.
+            </p>
+            <p class="product-card__price">
+            2,890 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-3">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Настольная лампа" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="textile" data-price="3290">
+            <a class="product-card__media" href="product.html?id=item-4">
+            <img alt="Вязаный плед" class="product-card__image" height="418" loading="lazy" src="images/blanket.webp" srcset="images/blanket-240.webp 240w, images/blanket.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-4" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Вязаный плед
+            </h3>
+            <p class="product-card__description">
+            Фактурный плед, в который хочется укутаться.
+            </p>
+            <p class="product-card__price">
+            3,290 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-4">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Вязаный плед" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="textile" data-price="1490">
+            <a class="product-card__media" href="product.html?id=item-5">
+            <img alt="Декоративная подушка" class="product-card__image" height="418" loading="lazy" src="images/pillow.webp" srcset="images/pillow-240.webp 240w, images/pillow.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-5" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Декоративная подушка
+            </h3>
+            <p class="product-card__description">
+            Натуральные оттенки и уютные акценты для дивана.
+            </p>
+            <p class="product-card__price">
+            1,490 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-5">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Декоративная подушка" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="decor" data-price="990">
+            <a class="product-card__media" href="product.html?id=item-6">
+            <img alt="Ароматическая свеча" class="product-card__image" height="418" loading="lazy" src="images/candle.webp" srcset="images/candle-240.webp 240w, images/candle.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-6" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Ароматическая свеча
+            </h3>
+            <p class="product-card__description">
+            Тёплый аромат и мягкое мерцание в доме.
+            </p>
+            <p class="product-card__price">
+            990 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-6">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Ароматическая свеча" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="decor" data-price="1690">
+            <a class="product-card__media" href="product.html?id=item-7">
+            <img alt="Стеклянная ваза" class="product-card__image" height="418" loading="lazy" src="images/vase.webp" srcset="images/vase-240.webp 240w, images/vase.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-7" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Стеклянная ваза
+            </h3>
+            <p class="product-card__description">
+            Лаконичная ваза для цветов и сухоцветов.
+            </p>
+            <p class="product-card__price">
+            1,690 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-7">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Стеклянная ваза" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="kitchen" data-price="1290">
+            <a class="product-card__media" href="product.html?id=item-8">
+            <img alt="Деревянный поднос" class="product-card__image" height="418" loading="lazy" src="images/tray.webp" srcset="images/tray-240.webp 240w, images/tray.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-8" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Деревянный поднос
+            </h3>
+            <p class="product-card__description">
+            Для завтраков, сервировки и красивых мелочей.
+            </p>
+            <p class="product-card__price">
+            1,290 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-8">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Деревянный поднос" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+            <article class="product-card" data-category="decor" data-price="1990">
+            <a class="product-card__media" href="product.html?id=item-9">
+            <img alt="Корзина для хранения" class="product-card__image" height="418" loading="lazy" src="images/basket.webp" srcset="images/basket-240.webp 240w, images/basket.webp 418w" sizes="(max-width: 639px) calc(100vw - 70px), (max-width: 899px) 45vw, 350px" width="418"/>
+            </a>
+            <button aria-label="Добавить в избранное" aria-pressed="false" class="favorite-toggle" data-favorite-id="item-9" type="button">
+            ♡
+            </button>
+            <h3 class="product-card__title">
+            Корзина для хранения
+            </h3>
+            <p class="product-card__description">
+            Помогает поддерживать порядок и домашнее тепло.
+            </p>
+            <p class="product-card__price">
+            1,990 ₽
+            </p>
+            <div class="product-card__actions">
+            <a class="button button--secondary" href="product.html?id=item-9">
+            Подробнее
+            </a>
+            <button class="button button--primary product-card__button" data-product="Корзина для хранения" type="button">
+            Заказать
+            </button>
+            </div>
+            </article>
+        </template>
+    </main>
+  <dialog aria-labelledby="order-dialog-title" class="order-dialog" id="order-dialog">
+   <h2 class="order-dialog__title" id="order-dialog-title">
+    Оформление заказа
+   </h2>
+   <form action="#" class="order-form" id="order-form" method="post" novalidate="">
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-product">
+      Товар
+     </label>
+     <input class="order-form__input" id="order-product" name="product" readonly="" type="text"/>
+    </div>
+    <div class="order-form__field" hidden="" id="order-size-field">
+     <label class="order-form__label" for="order-size">
+      Размер
+     </label>
+     <select class="order-form__input" id="order-size" name="size">
+      <option value="">
+       Выберите размер
+      </option>
+      <option value="36-37">
+       36–37
+      </option>
+      <option value="38-39">
+       38–39
+      </option>
+      <option value="40-41">
+       40–41
+      </option>
+      <option value="42-43">
+       42–43
+      </option>
+     </select>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-quantity">
+      Количество
+     </label>
+     <input class="order-form__input" id="order-quantity" min="1" name="quantity" required="" type="number" value="1"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-delivery">
+      Способ получения
+     </label>
+     <select class="order-form__input" id="order-delivery" name="delivery" required="">
+      <option value="pickup">
+       Самовывоз
+      </option>
+      <option value="courier">
+       Доставка
+      </option>
+     </select>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-address" id="order-address-label">
+      Пункт самовывоза
+     </label>
+     <input class="order-form__input" id="order-address" name="address" placeholder="Укажите удобный пункт выдачи" required="" type="text"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-name">
+      Имя
+     </label>
+     <input autocomplete="given-name" class="order-form__input" id="order-name" minlength="2" name="name" placeholder="Введите ваше имя" required="" type="text"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-phone">
+      Телефон
+     </label>
+     <input class="order-form__input" id="order-phone" name="phone" pattern="\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}" placeholder="+7 (900) 000-00-00" required="" type="tel"/>
+     <small>
+      Формат: +7 (900) 000-00-00
+     </small>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-email">
+      E-mail
+     </label>
+     <input autocomplete="email" class="order-form__input" id="order-email" name="email" placeholder="example@mail.ru" required="" type="email"/>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-comment">
+      Комментарий
+     </label>
+     <textarea class="order-form__input" id="order-comment" name="comment" placeholder="Дополнительные пожелания" rows="3"></textarea>
+    </div>
+    <div class="order-form__field">
+     <label class="order-form__label" for="order-agreement">
+      <input class="order-form__input order-form__input--checkbox" id="order-agreement" name="agreement" required="" type="checkbox"/>
+      Согласен на обработку персональных данных
+     </label>
+    </div>
+    <div class="order-form__actions">
+     <button class="button button--secondary" id="close-order-dialog" type="button">
+      Закрыть
+     </button>
+     <button class="button button--primary" type="submit">
+      Оформить заказ
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <p class="success-message" hidden="" id="success-message" role="status">
+   Заявка заполнена. Это учебная демонстрация: данные не отправлены на сервер.
+  </p>
+  <footer class="site-footer">
+   <div class="footer-grid">
+    <div>
+     <a class="footer-brand" href="index.html">
+      <img alt="" height="46" src="images/logo.svg" width="46"/>
+      УютХаус
+     </a>
+     <p>
+      Тепло в каждой детали.
+     </p>
+    </div>
+    <nav aria-label="Навигация в подвале">
+     <h2>
+      Навигация
+     </h2>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html#contacts">
+      Контакты
+     </a>
+     <a href="favorites.html">
+      Избранное
+     </a>
+     <a href="feedback.html">
+      Обратная связь
+     </a>
+     <a href="about.html">
+      О проекте
+     </a>
+    </nav>
+    <div>
+     <h2>
+      Контакты
+     </h2>
+     <a href="https://t.me/y_e_pppp" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-telegram.svg"/>
+      Telegram
+     </a>
+     <a href="https://vk.ru/lopouska_e" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-vk.svg"/>
+      ВКонтакте
+     </a>
+     <a href="mailto:lipopo0904@mail.ru">
+      <img alt="" class="footer-social-icon" src="images/icon-mail.svg"/>
+      Почта
+     </a>
+    </div>
+   </div>
+   <p class="footer-copy">
+    © 2026 УютХаус. Все права защищены. Учебный проект.
+   </p>
+  </footer>
+  <a aria-label="Наверх" class="back-to-top" href="#top">
+   ^
+  </a>
+ </body>
+</html>
