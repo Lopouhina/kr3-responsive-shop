@@ -10,6 +10,8 @@
   <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
   <script defer="" src="js/main.js">
   </script>
    <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
@@ -40,6 +42,7 @@
         Избранное
        </a>
       </li>
+      <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
       <li>
        <a class="site-nav__link" href="feedback.html">
         Обратная связь
@@ -87,6 +90,7 @@
       <button class="button button--primary product-card__button" id="detail-order" type="button">
        Заказать
       </button>
+      <button class="button button--secondary" type="button" id="detail-cart">В корзину</button>
       <a class="button button--secondary" href="catalog.html">
        Вернуться в каталог
       </a>
@@ -318,6 +322,7 @@
      <a href="favorites.html">
       Избранное
      </a>
+     <a href="cart.html">Корзина</a>
      <a href="feedback.html">
       Обратная связь
      </a>
@@ -350,8 +355,6 @@
   <a aria-label="Наверх" class="back-to-top" href="#top">
    ^
   </a>
-  <script id="product-data" type="application/json">
-   [{"id": "item-1", "name": "Мягкие домашние тапочки", "price": 1190, "category": "textile", "description": "Тёплые тапочки для спокойных домашних вечеров.", "image": "images/slippers.webp", "alt": "Мягкие домашние тапочки", "material": "Текстиль"}, {"id": "item-2", "name": "Керамическая кружка", "price": 790, "category": "kitchen", "description": "Для любимого чая, кофе и неспешных утренних ритуалов.", "image": "images/mug.webp", "alt": "Керамическая кружка", "material": "Керамика / дерево"}, {"id": "item-3", "name": "Настольная лампа", "price": 2890, "category": "decor", "description": "Мягкий свет для чтения, отдыха и вечернего уюта.", "image": "images/lamp.webp", "alt": "Настольная лампа", "material": "Материалы для интерьера"}, {"id": "item-4", "name": "Вязаный плед", "price": 3290, "category": "textile", "description": "Фактурный плед, в который хочется укутаться.", "image": "images/blanket.webp", "alt": "Вязаный плед", "material": "Текстиль"}, {"id": "item-5", "name": "Декоративная подушка", "price": 1490, "category": "textile", "description": "Натуральные оттенки и уютные акценты для дивана.", "image": "images/pillow.webp", "alt": "Декоративная подушка", "material": "Текстиль"}, {"id": "item-6", "name": "Ароматическая свеча", "price": 990, "category": "decor", "description": "Тёплый аромат и мягкое мерцание в доме.", "image": "images/candle.webp", "alt": "Ароматическая свеча", "material": "Материалы для интерьера"}, {"id": "item-7", "name": "Стеклянная ваза", "price": 1690, "category": "decor", "description": "Лаконичная ваза для цветов и сухоцветов.", "image": "images/vase.webp", "alt": "Стеклянная ваза", "material": "Материалы для интерьера"}, {"id": "item-8", "name": "Деревянный поднос", "price": 1290, "category": "kitchen", "description": "Для завтраков, сервировки и красивых мелочей.", "image": "images/tray.webp", "alt": "Деревянный поднос", "material": "Керамика / дерево"}, {"id": "item-9", "name": "Корзина для хранения", "price": 1990, "category": "decor", "description": "Помогает поддерживать порядок и домашнее тепло.", "image": "images/basket.webp", "alt": "Корзина для хранения", "material": "Материалы для интерьера"}]
-  </script>
+  <script id="product-data" type="application/json">[]</script>
  </body>
 </html>

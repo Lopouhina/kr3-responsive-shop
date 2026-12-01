@@ -21,7 +21,7 @@
 .footer-social-icon{width:20px;height:20px;display:block;flex-shrink:0;filter:brightness(0) invert(1)}
 .back-to-top{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-family:Arial,sans-serif;font-size:27px;font-weight:700;text-align:center;text-indent:0}
 .back-to-top::first-letter{line-height:1}
-@media(min-width:900px){.site-nav{margin-left:auto}.site-nav__list{justify-content:flex-end}.site-nav__list>li:last-child{margin-left:16px}}
+@media(min-width:900px){.site-nav{margin-left:auto}.site-nav__list{justify-content:flex-end}.site-nav__list>li:last-child{margin-left:0}}
 
 /* Дополнения: хлебные крошки, избранное, обратная связь */
 .breadcrumbs{max-width:1200px;margin:10px auto 26px;padding:0 8px;font-size:14px;color:#75665a}
@@ -91,4 +91,49 @@
   .footer-grid > div:first-child p { margin: 6px 0 0; }
   .footer-grid nav, .footer-grid > div:last-child { gap: 6px; }
   .footer-copy { font-size: 11px; margin-top: 20px; padding-top: 12px; }
+}
+
+/* Корзина */
+.cart-page{min-height:60vh}.cart-layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}.cart-select{display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:700}.cart-page input[type=checkbox]{width:22px;height:22px;accent-color:var(--brown);flex-shrink:0}.cart-item{display:grid;grid-template-columns:24px minmax(60px,100px) minmax(0,1fr);align-items:start;gap:12px;padding:14px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:var(--color-surface,#fff)}.cart-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.cart-item-info{min-width:0;overflow-wrap:anywhere}.cart-item-info p{margin:4px 0;color:var(--muted)}.cart-quantity,.cart-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.cart-quantity button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);font-size:20px;cursor:pointer}.cart-actions .button{padding:8px 12px}.cart-summary{align-self:start;background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px}.cart-summary h2,.cart-summary p{margin:0}.cart-page button:disabled{opacity:.55;cursor:not-allowed;transform:none}.theme-animate :is(.cart-item,.cart-summary,.cart-quantity button){transition:background-color .35s,color .35s,border-color .35s}@media(min-width:900px){.cart-layout{grid-template-columns:minmax(0,1fr) 300px}}@media(max-width:480px){.cart-item{grid-template-columns:24px 64px minmax(0,1fr);gap:8px;padding:10px}.cart-actions .button{font-size:12px}.site-nav__link{padding:7px 9px}}
+
+/* В каталоге вся карточка открывает страницу товара, кроме кнопок действий. */
+.catalog-products .product-card__media::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; border-radius: 20px; }
+.catalog-products .product-card__actions { position: relative; z-index: 2; }
+.catalog-products .product-card__media:focus-visible::after { outline: 3px solid var(--color-primary, #92643d); outline-offset: 3px; }
+
+/* Состояние товара в корзине и управление количеством. */
+.button.is-in-cart {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+.cart-add-controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.cart-add-controls[hidden] {
+  display: none;
+}
+
+.product-card__actions .cart-add-step,
+.product-detail__actions .cart-add-step {
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.cart-add-step:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.product-card__actions:has(.is-in-cart) {
+  flex-wrap: wrap;
 }
