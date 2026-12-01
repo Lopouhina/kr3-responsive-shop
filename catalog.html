@@ -10,6 +10,8 @@
   <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
   <script defer="" src="js/main.js">
   </script>
    <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
@@ -40,6 +42,7 @@
         Избранное
        </a>
       </li>
+      <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
       <li>
        <a class="site-nav__link" href="feedback.html">
         Обратная связь
@@ -141,12 +144,10 @@
         1,190 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-1">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Мягкие домашние тапочки" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Мягкие домашние тапочки">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="kitchen" data-price="790">
@@ -166,12 +167,10 @@
         790 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-2">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Керамическая кружка" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Керамическая кружка">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="decor" data-price="2890">
@@ -191,12 +190,10 @@
         2,890 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-3">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Настольная лампа" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Настольная лампа">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="textile" data-price="3290">
@@ -216,12 +213,10 @@
         3,290 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-4">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Вязаный плед" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Вязаный плед">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="textile" data-price="1490">
@@ -241,12 +236,10 @@
         1,490 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-5">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Декоративная подушка" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Декоративная подушка">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="decor" data-price="990">
@@ -266,12 +259,10 @@
         990 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-6">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Ароматическая свеча" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Ароматическая свеча">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="decor" data-price="1690">
@@ -291,12 +282,10 @@
         1,690 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-7">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Стеклянная ваза" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Стеклянная ваза">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="kitchen" data-price="1290">
@@ -316,12 +305,10 @@
         1,290 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-8">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Деревянный поднос" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Деревянный поднос">В корзину</button>
        </div>
       </article>
       <article class="product-card" data-category="decor" data-price="1990">
@@ -341,12 +328,10 @@
         1,990 ₽
        </p>
        <div class="product-card__actions">
-        <a class="button button--secondary" href="product.html?id=item-9">
-         Подробнее
-        </a>
         <button class="button button--primary product-card__button" data-product="Корзина для хранения" type="button">
          Заказать
         </button>
+        <button class="button button--secondary" type="button" data-cart-name="Корзина для хранения">В корзину</button>
        </div>
       </article>
      </div>
@@ -487,6 +472,7 @@
      <a href="favorites.html">
       Избранное
      </a>
+     <a href="cart.html">Корзина</a>
      <a href="feedback.html">
       Обратная связь
      </a>

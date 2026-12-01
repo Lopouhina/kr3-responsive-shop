@@ -10,7 +10,9 @@
         <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
         <link href="css/style.css" rel="stylesheet"/>
         <link href="css/responsive.css" rel="stylesheet"/>
-        <script defer="" src="js/main.js"></script>
+        <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer="" src="js/main.js"></script>
       <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
  </head>
  <body id="top">
@@ -39,6 +41,7 @@
                             Избранное
                         </a>
                     </li>
+      <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
                     <li>
                         <a class="site-nav__link" href="feedback.html">
                             Обратная связь
@@ -113,6 +116,7 @@
                     <button class="button button--primary product-card__button" data-product="Мягкие домашние тапочки" type="button">
                     Заказать
                     </button>
+        <button class="button button--secondary" type="button" data-cart-name="Мягкие домашние тапочки">В корзину</button>
                 </div>
             </article>
             <article class="product-card" data-category="kitchen" data-price="790">
@@ -138,6 +142,7 @@
             <button class="button button--primary product-card__button" data-product="Керамическая кружка" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Керамическая кружка">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="decor" data-price="2890">
@@ -163,6 +168,7 @@
             <button class="button button--primary product-card__button" data-product="Настольная лампа" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Настольная лампа">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="textile" data-price="3290">
@@ -188,6 +194,7 @@
             <button class="button button--primary product-card__button" data-product="Вязаный плед" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Вязаный плед">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="textile" data-price="1490">
@@ -213,6 +220,7 @@
             <button class="button button--primary product-card__button" data-product="Декоративная подушка" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Декоративная подушка">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="decor" data-price="990">
@@ -238,6 +246,7 @@
             <button class="button button--primary product-card__button" data-product="Ароматическая свеча" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Ароматическая свеча">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="decor" data-price="1690">
@@ -263,6 +272,7 @@
             <button class="button button--primary product-card__button" data-product="Стеклянная ваза" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Стеклянная ваза">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="kitchen" data-price="1290">
@@ -288,6 +298,7 @@
             <button class="button button--primary product-card__button" data-product="Деревянный поднос" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Деревянный поднос">В корзину</button>
             </div>
             </article>
             <article class="product-card" data-category="decor" data-price="1990">
@@ -313,6 +324,7 @@
             <button class="button button--primary product-card__button" data-product="Корзина для хранения" type="button">
             Заказать
             </button>
+        <button class="button button--secondary" type="button" data-cart-name="Корзина для хранения">В корзину</button>
             </div>
             </article>
         </template>
@@ -448,6 +460,7 @@
      <a href="favorites.html">
       Избранное
      </a>
+     <a href="cart.html">Корзина</a>
      <a href="feedback.html">
       Обратная связь
      </a>

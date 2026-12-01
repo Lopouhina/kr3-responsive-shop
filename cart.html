@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <meta content="УютХаус — товары и идеи для уютного дома" name="description"/>
+        <title>Корзина — УютХаус</title>
+        <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
+        <link href="css/style.css" rel="stylesheet"/>
+        <link href="css/responsive.css" rel="stylesheet"/>
+        <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer="" src="js/main.js"></script>
+      <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
+ </head>
+ <body id="top">
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+            <a class="site-header__logo" href="index.html">
+            <img alt="" height="39" src="images/logo.svg" width="39"/>
+            УютХаус
+            </a>
+            <nav aria-label="Основная навигация" class="site-nav">
+                <ul class="site-nav__list">
+                    <li>
+                        <a class="site-nav__link" href="index.html">
+                            Главная
+                        </a>
+                    </li>
+                    <li>
+                        <a class="site-nav__link" href="catalog.html">
+                            Каталог
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a class="site-nav__link" href="favorites.html">
+                            Избранное
+                        </a>
+                    </li>
+      <li><a class="site-nav__link site-nav__link--active" aria-current="page" href="cart.html">Корзина</a></li>
+                    <li>
+                        <a class="site-nav__link" href="feedback.html">
+                            Обратная связь
+                        </a>
+                    </li>
+                    <li>
+                        <a class="site-nav__link" href="about.html">
+                            О проекте
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+    <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false">☾</button>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+   <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Корзина</nav>
+   <section class="section cart-page"><h1 class="section__title">Корзина</h1><p id="cart-count" aria-live="polite">Товаров в корзине: 0 шт.</p><p>Выберите товары, которые хотите заказать.</p>
+   <div id="cart-empty" class="favorites-empty" hidden><p>Корзина пока пуста.</p><a class="button button--primary" href="catalog.html">Перейти в каталог</a></div>
+   <div id="cart-layout" class="cart-layout" hidden><div><label class="cart-select"><input type="checkbox" id="cart-all"> Выбрать всё</label><div id="cart-list"></div></div><aside class="cart-summary"><h2>Ваш заказ</h2><p id="cart-total" aria-live="polite"></p><button class="button button--primary" id="cart-checkout" type="button">Заказать выбранное</button><button class="button button--secondary" id="cart-checkout-all" type="button">Заказать всё</button></aside></div>
+   <p id="cart-result" role="status" hidden class="success-message">Заявка оформлена в учебном режиме. Данные не отправлены на сервер.</p></section>
+  </main>
+  <dialog class="order-dialog" id="cart-dialog" aria-labelledby="cart-dialog-title"><h2 id="cart-dialog-title">Оформление заказа</h2><div id="cart-order-lines"></div><form id="cart-form"><div id="cart-size-field" hidden><label class="order-form__label" for="cart-size">Размер тапочек</label><select class="order-form__input" id="cart-size"><option value="">Выберите размер</option><option>36–37</option><option>38–39</option><option>40–41</option><option>42–43</option></select></div><p><label class="order-form__label" for="cart-name">Имя</label><input class="order-form__input" id="cart-name" required autocomplete="given-name"></p><p><label class="order-form__label" for="cart-phone">Телефон</label><input class="order-form__input" id="cart-phone" type="tel" required autocomplete="tel"></p><p><label class="order-form__label" for="cart-email">E-mail</label><input class="order-form__input" id="cart-email" type="email" required autocomplete="email"></p><p><label class="order-form__label" for="cart-delivery">Способ получения</label><select class="order-form__input" id="cart-delivery"><option>Доставка</option><option>Самовывоз</option></select></p><p><label class="order-form__label" for="cart-address">Адрес или пункт выдачи</label><input class="order-form__input" id="cart-address" required></p><p><label><input type="checkbox" required> Согласен(на) на оформление учебной заявки</label></p><p class="form-note">Учебный проект: оплата и отправка данных не выполняются.</p><div class="order-form__actions"><button class="button button--primary">Подтвердить заказ</button><button class="button button--secondary" type="button" id="cart-cancel">Отмена</button></div></form></dialog>
+  <footer class="site-footer">
+   <div class="footer-grid">
+    <div>
+     <a class="footer-brand" href="index.html">
+      <img alt="" height="46" src="images/logo.svg" width="46"/>
+      УютХаус
+     </a>
+     <p>
+      Тепло в каждой детали.
+     </p>
+    </div>
+    <nav aria-label="Навигация в подвале">
+     <h2>
+      Навигация
+     </h2>
+     <a href="index.html">
+      Главная
+     </a>
+     <a href="catalog.html">
+      Каталог
+     </a>
+     <a href="about.html#contacts">
+      Контакты
+     </a>
+     <a href="favorites.html">
+      Избранное
+     </a>
+     <a href="cart.html">Корзина</a>
+     <a href="feedback.html">
+      Обратная связь
+     </a>
+     <a href="about.html">
+      О проекте
+     </a>
+    </nav>
+    <div>
+     <h2>
+      Контакты
+     </h2>
+     <a href="https://t.me/y_e_pppp" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-telegram.svg"/>
+      Telegram
+     </a>
+     <a href="https://vk.ru/lopouska_e" rel="noopener noreferrer" target="_blank">
+      <img alt="" class="footer-social-icon" src="images/icon-vk.svg"/>
+      ВКонтакте
+     </a>
+     <a href="mailto:lipopo0904@mail.ru">
+      <img alt="" class="footer-social-icon" src="images/icon-mail.svg"/>
+      Почта
+     </a>
+    </div>
+   </div>
+   <p class="footer-copy">
+    © 2026 УютХаус. Все права защищены. Учебный проект.
+   </p>
+  </footer>
+  <a aria-label="Наверх" class="back-to-top" href="#top">
+   ^
+  </a>
+ </body>
+</html>

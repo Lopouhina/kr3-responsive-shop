@@ -10,6 +10,8 @@
   <link href="images/logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
   <script defer="" src="js/main.js">
   </script>
    <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
@@ -40,6 +42,7 @@
         Избранное
        </a>
       </li>
+      <li><a class="site-nav__link" href="cart.html">Корзина</a></li>
       <li>
        <a class="site-nav__link" href="feedback.html">
         Обратная связь
@@ -123,6 +126,7 @@
        <button class="button button--primary product-card__button" data-product="Мягкие домашние тапочки" type="button">
         Заказать
        </button>
+        <button class="button button--secondary" type="button" data-cart-name="Мягкие домашние тапочки">В корзину</button>
       </div>
      </article>
      <article class="product-card" data-category="kitchen" data-price="790">
@@ -148,6 +152,7 @@
        <button class="button button--primary product-card__button" data-product="Керамическая кружка" type="button">
         Заказать
        </button>
+        <button class="button button--secondary" type="button" data-cart-name="Керамическая кружка">В корзину</button>
       </div>
      </article>
      <article class="product-card" data-category="decor" data-price="2890">
@@ -173,6 +178,7 @@
        <button class="button button--primary product-card__button" data-product="Настольная лампа" type="button">
         Заказать
        </button>
+        <button class="button button--secondary" type="button" data-cart-name="Настольная лампа">В корзину</button>
       </div>
      </article>
     </div>
@@ -328,6 +334,7 @@
      <a href="favorites.html">
       Избранное
      </a>
+     <a href="cart.html">Корзина</a>
      <a href="feedback.html">
       Обратная связь
      </a>

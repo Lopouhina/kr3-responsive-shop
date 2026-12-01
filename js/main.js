@@ -1,3 +1,28 @@
+// Практическая работа: типы данных, операторы и функции.
+function formatPrice(price) {
+  return price.toLocaleString('ru-RU') + ' ₽';
+}
+function calculateDiscount(price, discount) {
+  return Math.round(price * (100 - discount) / 100 * 100) / 100;
+}
+function getProductStatus(product) {
+  if (!product.inStock) return 'Нет в наличии';
+  if (product.inStock && product.discount > 0) return 'В наличии, со скидкой';
+  return 'В наличии';
+}
+function getProductDescription(product) {
+  return `${product.name} — ${formatPrice(product.price)}. ${getProductStatus(product)}.`;
+}
+// Демонстрация функций в консоли без изменения цен в интерфейсе.
+const exampleProduct = products[0];
+console.group('Практическая работа — JavaScript');
+console.log('Объект товара:', exampleProduct);
+console.log('Цена:', formatPrice(exampleProduct.price));
+console.log('Цена со скидкой:', formatPrice(calculateDiscount(exampleProduct.price, exampleProduct.discount)));
+console.log('Статус:', getProductStatus(exampleProduct));
+console.log('Описание:', getProductDescription(exampleProduct));
+console.groupEnd();
+
 document.addEventListener('DOMContentLoaded', () => {
   const toast = document.createElement('div');
   toast.className = 'site-toast'; toast.setAttribute('role', 'status');
@@ -7,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toast.textContent = message; toast.classList.add('is-visible');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3500);
   }
+  document.addEventListener('cart:notice', e => notify(e.detail));
   const themeButton = document.querySelector('.theme-toggle');
   function applyTheme(dark) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -23,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dataEl = document.getElementById('product-data');
   let currentProduct = null;
   if (dataEl) {
-    const items = JSON.parse(dataEl.textContent);
+    const items = products;
     currentProduct = items.find(x => x.id === new URLSearchParams(location.search).get('id'));
     if (currentProduct) {
       const set = (id, value) => { const el = document.getElementById(id); if(el) el.textContent = value; };
@@ -32,9 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
       set('detail-crumb',currentProduct.name);
       set('detail-title',currentProduct.name);
       set('detail-description',currentProduct.description);
-      set('detail-price',currentProduct.price.toLocaleString('ru-RU')+' ₽');
+      set('detail-price',formatPrice(currentProduct.price));
       set('detail-category',({textile:'Текстиль',kitchen:'Кухня',decor:'Декор'})[currentProduct.category]);
-      set('detail-table-price',currentProduct.price.toLocaleString('ru-RU')+' ₽');
+      set('detail-table-price',formatPrice(currentProduct.price));
       const img = document.getElementById('detail-image'); img.src=currentProduct.image; img.srcset=currentProduct.image.replace(".webp", "-240.webp") + " 240w, " + currentProduct.image + " 418w"; img.sizes="(max-width: 899px) 85vw, 540px"; img.alt=currentProduct.alt;
       document.getElementById('detail-order').dataset.product=currentProduct.name;
     } else document.getElementById('detail-not-found').hidden = false;
