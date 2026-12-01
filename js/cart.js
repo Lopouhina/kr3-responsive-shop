@@ -16,10 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const qty = cart[p.id] || 0;
       b.textContent = qty ? 'В корзине · ' + qty + ' шт.' : 'В корзину';
       b.classList.toggle('is-in-cart', !!qty);
-      let controls = b.nextElementSibling;
-      if (!controls?.matches('.cart-add-controls')) {
+      let controls = b.closest('.cart-add-controls');
+      if (!controls) {
         controls = document.createElement('span');
         controls.className = 'cart-add-controls';
+        b.before(controls);
+        controls.append(b);
 
         for (const [step, symbol, label] of [
           [-1, '−', 'Уменьшить количество'],
@@ -32,11 +34,14 @@ document.addEventListener('DOMContentLoaded', () => {
           button.dataset.adjustStep = String(step);
           button.textContent = symbol;
           button.setAttribute('aria-label', label + ': ' + p.name);
-          controls.append(button);
+          if (step === -1) controls.prepend(button);
+          else controls.append(button);
         }
-        b.after(controls);
       }
-      controls.hidden = !qty;
+      controls.classList.toggle('has-quantity', !!qty);
+      controls.querySelectorAll('.cart-add-step').forEach(button => {
+        button.hidden = !qty;
+      });
       controls.querySelector('[data-adjust-step="1"]').disabled = qty >= 99;
     });
   }
@@ -71,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (button.dataset.adjustStep === '1') {
       add(product(id));
     } else {
-      const mainButton = button.parentElement.previousElementSibling;
+      const mainButton = button.parentElement.querySelector('[data-cart-name], #detail-cart');
       decrease(id);
       if (!cart[id]) mainButton?.focus();
     }
