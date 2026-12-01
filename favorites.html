@@ -11,8 +11,10 @@
         <link href="css/style.css" rel="stylesheet"/>
         <link href="css/responsive.css" rel="stylesheet"/>
         <script defer="" src="js/main.js"></script>
-    </head>
+      <script>try { document.documentElement.dataset.theme = localStorage.getItem("uyuthouse-theme") === "dark" ? "dark" : "light"; } catch {} </script>
+ </head>
  <body id="top">
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
   <header class="site-header">
     <div class="site-header__inner">
             <a class="site-header__logo" href="index.html">
@@ -33,7 +35,7 @@
                     </li>
                     
                     <li>
-                        <a class="site-nav__link site-nav__link--active" href="favorites.html">
+                        <a class="site-nav__link site-nav__link--active" href="favorites.html" aria-current="page">
                             Избранное
                         </a>
                     </li>
@@ -49,9 +51,10 @@
                     </li>
                 </ul>
             </nav>
+    <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false">☾</button>
     </div>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <nav aria-label="Хлебные крошки" class="breadcrumbs">
         <a href="index.html">
         Главная
