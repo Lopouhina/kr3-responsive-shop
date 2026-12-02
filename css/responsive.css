@@ -1646,3 +1646,23 @@ h1,h2,.section__title {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* Кликабельные карточки на главной странице */
+
+.home-selection .product-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.home-selection .product-card__actions {
+    position: relative;
+    z-index: 2;
+}
+
+.home-selection .product-card__media:focus-visible::after {
+    outline: 3px solid var(--color-primary, #92643d);
+    outline-offset: 3px;
+}
