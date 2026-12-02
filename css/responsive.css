@@ -1666,3 +1666,24 @@ h1,h2,.section__title {
     outline: 3px solid var(--color-primary, #92643d);
     outline-offset: 3px;
 }
+
+/* Расположение футера внизу страницы */
+
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
